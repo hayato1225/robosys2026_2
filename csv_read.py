@@ -60,7 +60,6 @@ def load_csv_column(
                 raise ValueError(f'Column index must be non-negative: {col_index}')
 
         for row in reader:
-            # 空行・空白のみの行は無視する
             if not row or all(cell.strip() == '' for cell in row):
                 continue
 
@@ -79,7 +78,6 @@ def load_csv_column(
                 skipped += 1
                 continue
 
-            # NaN や Inf を統計計算に混ぜない
             if not math.isfinite(value):
                 skipped += 1
                 continue
@@ -90,7 +88,6 @@ def load_csv_column(
 
 
 if __name__ == '__main__':
-    # 単体での動作確認用
     data, skipped_rows = load_csv_column('sample.csv', column='value', has_header=True)
     print(f'values: {data}')
     print(f'skipped: {skipped_rows}')
