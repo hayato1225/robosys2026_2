@@ -23,6 +23,8 @@ class SensorStats(Node):
         if len(self.values) > self.window_size:
             self.values.pop(0)
         self.get_logger().info(f'values: {self.values}')
+        mean = self.calc_mean()
+        self.get_logger().info(f'mean: {mean}')
 
     def calc_mean(self):
         if len(self.values) == 0:
