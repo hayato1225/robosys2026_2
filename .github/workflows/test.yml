@@ -1,0 +1,16 @@
+name: test
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container:
+      image: ros:jazzy
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run test
+        run: |
+          mkdir -p /root/ros2_ws/src
+          cp -r "$GITHUB_WORKSPACE" /root/ros2_ws/src/robosys2026_2
+          bash /root/ros2_ws/src/robosys2026_2/test/test.bash /root
