@@ -25,11 +25,29 @@ class SensorStats(Node):
         self.get_logger().info(f'values: {self.values}')
         mean = self.calc_mean()
         self.get_logger().info(f'mean: {mean}')
+        variance = self.calc_variance()
+        self.get_logger().info(f'variance: {variance}')
+        max_val = self.calc_max()
+        self.get_logger().info(f'max: {max_val}')
 
     def calc_mean(self):
         if len(self.values) == 0:
             return None
         return sum(self.values) / len(self.values)
+
+    def calc_variance(self):
+        if len(self.values) == 0:
+            return None
+        mean = self.calc_mean()
+        total = 0.0
+        for v in self.values:
+            total += (v - mean) ** 2
+        return total / len(self.values)
+
+    def calc_max(self):
+        if len(self.values) == 0:
+            return None
+        return max(self.values)
 
 
 def main():
