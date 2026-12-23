@@ -3,9 +3,12 @@
 <package format="3">
   <name>robosys2026_2</name>
   <version>0.0.0</version>
-  <description>TODO: Package description</description>
+  <description>ROS 2 package to calculate statistics of sensor values</description>
   <maintainer email="s25c1067nk@chibatech.ac.jp">hayato</maintainer>
-  <license>TODO: License declaration</license>
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
 
   <test_depend>ament_copyright</test_depend>
   <test_depend>ament_flake8</test_depend>

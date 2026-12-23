@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 TSUKADA HAYATO
+# SPDX-License-Identifier: BSD-3-Clause
+
 import math
 import rclpy
 from rclpy.node import Node

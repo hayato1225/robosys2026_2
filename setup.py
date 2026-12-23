@@ -15,8 +15,8 @@ setup(
     zip_safe=True,
     maintainer='hayato',
     maintainer_email='s25c1067nk@chibatech.ac.jp',
-    description='TODO: Package description',
-    license='TODO: License declaration',
+    description='ROS 2 package to calculate statistics of sensor values',
+    license='BSD-3-Clause',
     extras_require={
         'test': [
             'pytest',
@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'status = robosys2026_2.status:main',
         ],
     },
 )
