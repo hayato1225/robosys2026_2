@@ -1,0 +1,41 @@
+import math
+import rclpy
+from rclpy.node import Node
+from std_msgs.msg import Float64
+
+
+class SensorStats(Node):
+    def __init__(self):
+        super().__init__('sensor_stats')
+        self.values = []
+        self.window_size = 10
+        self.sub = self.create_subscription(
+            Float64,
+            'sensor_value',
+            self.cb,
+            10,
+        )
+
+    def cb(self, msg):
+        if not math.isfinite(msg.data):
+            return
+        self.values.append(msg.data)
+        if len(self.values) > self.window_size:
+            self.values.pop(0)
+        self.get_logger().info(f'values: {self.values}')
+
+
+def main():
+    rclpy.init()
+    node = SensorStats()
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    node.destroy_node()
+    if rclpy.ok():
+        rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
