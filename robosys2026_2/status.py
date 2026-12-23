@@ -15,6 +15,11 @@ class SensorStats(Node):
             self.cb,
             10,
         )
+        self.pub_mean = self.create_publisher(Float64, 'sensor_mean', 10)
+        self.pub_variance = self.create_publisher(Float64, 'sensor_variance', 10)
+        self.pub_max = self.create_publisher(Float64, 'sensor_max', 10)
+        self.pub_min = self.create_publisher(Float64, 'sensor_min', 10)
+
 
     def cb(self, msg):
         if not math.isfinite(msg.data):
@@ -31,6 +36,10 @@ class SensorStats(Node):
         self.get_logger().info(f'max: {max_val}')
         min_val = self.calc_min()
         self.get_logger().info(f'min: {min_val}')
+        self.pub_mean.publish(Float64(data=float(mean)))
+        self.pub_variance.publish(Float64(data=float(variance)))
+        self.pub_max.publish(Float64(data=float(max_val)))
+        self.pub_min.publish(Float64(data=float(min_val)))
 
     def calc_mean(self):
         if len(self.values) == 0:
