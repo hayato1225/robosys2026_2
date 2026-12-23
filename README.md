@@ -1,6 +1,6 @@
 # robosys2026_2
 
-[![test](https://github.com/<GitHubユーザー名>/robosys2026_2/actions/workflows/test.yml/badge.svg)](https://github.com/<GitHubユーザー名>/robosys2026_2/actions/workflows/test.yml)
+[![test](https://github.com/hayato1225/robosys2026_2/actions/workflows/test.yml/badge.svg)](https://github.com/hayato1225/robosys2026_2/actions/workflows/test.yml)
 
 センサーなどから受け取った数値（`Float64`）の直近10件を保持し、平均・分散・最大値・最小値を計算してログ出力およびトピック配信する ROS 2 パッケージです。
 
@@ -37,7 +37,7 @@
 
 ## 必要な環境・依存関係
 
-- 動作確認環境: `<OS名・バージョン>` / `ROS 2 <ディストリビューション名>`
+- 動作確認環境: `Ubuntu 24.04.5 LTS` / `ROS 2 jazzy`
 - Python 3
 - ROS 2 パッケージ:
   - `rclpy`
@@ -49,7 +49,7 @@ ROS 2 ワークスペースの `src` ディレクトリにクローンしてビ�
 
 ```bash
 cd ~/ros2_ws/src
-git clone [https://github.com/](https://github.com/)<GitHubユーザー名>/robosys2026_2.git
+git clone [https://github.com/hayato1225/robosys2026_2.git](https://github.com/hayato1225/robosys2026_2.git)
 cd ~/ros2_ws
 colcon build --packages-select robosys2026_2
 source install/setup.bash
