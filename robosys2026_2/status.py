@@ -29,6 +29,8 @@ class SensorStats(Node):
         self.get_logger().info(f'variance: {variance}')
         max_val = self.calc_max()
         self.get_logger().info(f'max: {max_val}')
+        min_val = self.calc_min()
+        self.get_logger().info(f'min: {min_val}')
 
     def calc_mean(self):
         if len(self.values) == 0:
@@ -48,6 +50,11 @@ class SensorStats(Node):
         if len(self.values) == 0:
             return None
         return max(self.values)
+
+    def calc_min(self):
+        if len(self.values) == 0:
+            return None
+        return min(self.values)
 
 
 def main():
