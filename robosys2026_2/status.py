@@ -24,6 +24,11 @@ class SensorStats(Node):
             self.values.pop(0)
         self.get_logger().info(f'values: {self.values}')
 
+    def calc_mean(self):
+        if len(self.values) == 0:
+            return None
+        return sum(self.values) / len(self.values)
+
 
 def main():
     rclpy.init()
