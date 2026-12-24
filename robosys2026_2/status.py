@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: BSD-3-Clause
 
 import math
+
 import rclpy
 from rclpy.node import Node
 from std_msgs.msg import Float64
@@ -19,10 +20,11 @@ class SensorStats(Node):
             10,
         )
         self.pub_mean = self.create_publisher(Float64, 'sensor_mean', 10)
-        self.pub_variance = self.create_publisher(Float64, 'sensor_variance', 10)
+        self.pub_variance = self.create_publisher(
+            Float64, 'sensor_variance', 10
+        )
         self.pub_max = self.create_publisher(Float64, 'sensor_max', 10)
         self.pub_min = self.create_publisher(Float64, 'sensor_min', 10)
-
 
     def cb(self, msg):
         if not math.isfinite(msg.data):
@@ -55,7 +57,8 @@ class SensorStats(Node):
         mean = self.calc_mean()
         total = 0.0
         for v in self.values:
-            total += (v - mean) ** 2
+            d = v - mean
+            total += d * d
         return total / len(self.values)
 
     def calc_max(self):

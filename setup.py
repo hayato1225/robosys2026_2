@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 TSUKADA HAYATO
+# SPDX-License-Identifier: BSD-3-Clause
+
 from setuptools import find_packages, setup
 
 package_name = 'robosys2026_2'
@@ -17,14 +20,9 @@ setup(
     maintainer_email='s25c1067nk@chibatech.ac.jp',
     description='ROS 2 package to calculate statistics of sensor values',
     license='BSD-3-Clause',
-    extras_require={
-        'test': [
-            'pytest',
-        ],
-    },
     entry_points={
         'console_scripts': [
-            'status = robosys2026_2.status:main',
+            'sensor_stats = robosys2026_2.status:main',
         ],
     },
 )
