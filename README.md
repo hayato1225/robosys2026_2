@@ -33,12 +33,12 @@
 - 直近 **10件**（`window_size = 10`）の値をスライディングウィンドウとして保持し、11件目以降は古い値から削除されます。
 - `NaN`・`inf`・`-inf` などの非有限値は `math.isfinite()` により無視され、保持データの更新・ログ出力・配信は行われません。
 - 分散は、保持しているデータ数 `N` で割る**母分散**で計算します。
-- 極端に大きい値（例: `1.0e+200`）が入力された場合、例外で停止しませんが、分散の計算結果が `inf` になることがあります。
+- 極端に大きい値（例: `1.0e+200` や `1.0e+308`）が入力された場合、例外で停止しませんが、分散や平均の計算結果が `inf` になることがあります。
 - 有効な値を受信するたびに、統計値を計算してログ（`INFO`）に出力し、各トピックへ配信します。
 
 ## 必要な環境・依存関係
 
-- 動作確認環境: `Ubuntu 24.04.5 LTS` / `ROS 2 jazzy`
+- 動作確認環境: `Ubuntu 24.04.5 LTS` / `ROS 2 Jazzy`
 - Python 3
 - ROS 2 パッケージ:
   - `rclpy`
@@ -50,7 +50,7 @@ ROS 2 ワークスペースの `src` ディレクトリにクローンしてビ�
 
 ```bash
 $ cd ~/ros2_ws/src
-$ git clone [https://github.com/hayato1225/robosys2026_2.git](https://github.com/hayato1225/robosys2026_2.git)
+$ git clone https://github.com/hayato1225/robosys2026_2.git
 $ cd ~/ros2_ws
 $ colcon build --packages-select robosys2026_2
 $ source install/setup.bash
@@ -126,8 +126,7 @@ $ ~/ros2_ws/src/robosys2026_2/test/test.bash
 
 ## 参考
 
-- パッケージ構成・テストスクリプト・GitHub Actions・ライセンス表記の形式は、講義資料（ロボットシステム学）を参考にしました。
-- ノード本体（`robosys2026_2/status.py`）の統計計算・配信処理は自作です。
+- パッケージ構成・テストスクリプト・GitHub Actions・ライセンス表記の形式は、ロボットシステム学の講義資料を参考にしました（ノード本体の処理は独自に作成）。
 
 ## 著作権・ライセンス
 
